@@ -40,7 +40,7 @@ const RESOURCES: Resource[] = [
       'Three operators on what changed between their angel cheques and the term sheet that actually closed.',
     meta: '28 min read',
     date: 'Oct 2026',
-    href: '#',
+    href: '/insights/r1',
     cover:
       'https://images.unsplash.com/photo-1719314073622-9399d167725b?w=800&auto=format&fit=crop&q=60',
     featured: true,
@@ -52,7 +52,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'A partner at a Dakar-based fund on pace, conviction, and saying no early.',
     meta: 'Ep. 42 · 34 min',
     date: 'Oct 2026',
-    href: '#',
+    href: '/insights/r2',
     cover: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=900&q=80',
   },
   {
@@ -62,7 +62,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'Cheque sizes, sectors, and where capital is actually landing this half.',
     meta: '48 pages',
     date: 'Sep 2026',
-    href: '#',
+    href: '/insights/r3',
     cover: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80',
   },
   {
@@ -72,7 +72,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'Founders and investors, one room, no pitch theatre.',
     meta: 'Nov 14 · Nairobi',
     date: 'Upcoming',
-    href: '#',
+    href: '/insights/r4',
     cover: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=900&q=80',
   },
   {
@@ -82,7 +82,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'What breaks first when the second office opens — and what to protect.',
     meta: '12 min read',
     date: 'Sep 2026',
-    href: '#',
+    href: '/insights/r5',
     cover:
       'https://images.unsplash.com/photo-1739298061709-cfc57e6b620e?q=80&w=2070&auto=format&fit=crop',
   },
@@ -93,7 +93,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'Coverage of the directory launch and the operators behind it.',
     meta: 'TechCabal',
     date: 'Aug 2026',
-    href: '#',
+    href: '/insights/r6',
     cover: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=900&q=80',
   },
   {
@@ -103,7 +103,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'Wasoko’s operators on density, trust, and why the last mile is still the product.',
     meta: '22 min read',
     date: 'Sep 2026',
-    href: '#',
+    href: '/insights/r7',
     cover: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80',
   },
   {
@@ -113,7 +113,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'A Series A partner on term sheets, board seats, and walking away from “hot” deals.',
     meta: 'Ep. 41 · 41 min',
     date: 'Sep 2026',
-    href: '#',
+    href: '/insights/r8',
     cover: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=800&q=80',
   },
   {
@@ -123,7 +123,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'Where engineering talent is concentrating — and what that means for founders hiring.',
     meta: '32 pages',
     date: 'Aug 2026',
-    href: '#',
+    href: '/insights/r9',
     cover: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80',
   },
   {
@@ -133,7 +133,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'Founders, operators and capital in one afternoon. Limited seats.',
     meta: 'Dec 3 · Cape Town',
     date: 'Upcoming',
-    href: '#',
+    href: '/insights/r10',
     cover: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80',
   },
   {
@@ -143,7 +143,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'A short field note on language, process, and how investors read public status.',
     meta: '8 min read',
     date: 'Oct 2026',
-    href: '#',
+    href: '/insights/r11',
     cover: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80',
   },
   {
@@ -153,7 +153,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'Profile of the directory and the operators building it.',
     meta: 'TechCrunch',
     date: 'Jul 2026',
-    href: '#',
+    href: '/insights/r12',
     cover: 'https://images.unsplash.com/photo-1504711434719-2267c5b0b0b0?w=800&q=80',
   },
   {
@@ -163,7 +163,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'A founder’s path through local capital, regional expansion, and board composition.',
     meta: '31 min read',
     date: 'Aug 2026',
-    href: '#',
+    href: '/insights/r13',
     cover: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80',
   },
   {
@@ -173,7 +173,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'Three operators on the metrics that actually move the business.',
     meta: 'Ep. 40 · 29 min',
     date: 'Aug 2026',
-    href: '#',
+    href: '/insights/r14',
     cover: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=800&q=80',
   },
   {
@@ -183,7 +183,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'Where climate dollars are going, and which stages still look underfunded.',
     meta: '36 pages',
     date: 'Jul 2026',
-    href: '#',
+    href: '/insights/r15',
     cover: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80',
   },
   {
@@ -193,7 +193,7 @@ const RESOURCES: Resource[] = [
     excerpt: 'Closed room. No decks. Real conversation.',
     meta: 'Nov 28 · Lagos',
     date: 'Upcoming',
-    href: '#',
+    href: '/insights/r16',
     cover: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',
   },
 ];

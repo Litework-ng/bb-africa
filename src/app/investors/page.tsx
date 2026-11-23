@@ -46,7 +46,7 @@ interface Investor {
   href: string;
 }
 
-const INVESTORS: Investor[] = [
+export const INVESTORS: Investor[] = [
   {
     id: 'partech-africa',
     name: 'Partech Africa',
@@ -594,9 +594,9 @@ export default function InvestorsPage() {
           </div>
         ) : (
           filtered.map((inv, i) => (
-            <a
+            <Link
               key={inv.id}
-              href={inv.href}
+              href={`/investors/${inv.id}`}
               className="iv-card"
               style={{ animationDelay: reduce ? '0ms' : `${i * 35}ms` }}
             >
@@ -627,7 +627,7 @@ export default function InvestorsPage() {
               </div>
 
               <span className="iv-glow" aria-hidden="true" />
-            </a>
+            </Link>
           ))
         )}
       </div>

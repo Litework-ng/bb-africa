@@ -631,7 +631,7 @@ export default function StartupsPage() {
           filtered.map((s, i) => (
             <Link
               key={s.id}
-              href={`/profiles/${s.id}`}
+              href={`/startups/${s.id}`}
               className="sd-card"
               style={{ animationDelay: reduce ? '0ms' : `${i * 35}ms` }}
             >

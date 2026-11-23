@@ -7,21 +7,13 @@ import { Inter_Tight } from 'next/font/google';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import './styles/home.css';
 import LivingMotif from './component/home-motif/LivingMotif';
+import NewsletterMotif from './component/NewsletterMotif';
 
 
 const display = Inter_Tight({
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
-});
-
-const RIBBONS = Array.from({ length: 16 }, (_, i) => {
-  const y = 60 + i * 56;
-  return {
-    d: `M-200 ${y + 380} C 250 ${y + 120}, 700 ${y + 520}, 1100 ${y + 150} S 1600 ${y - 200}, 1900 ${y - 260} L 1900 1500 L -200 1500 Z`,
-    fill: i % 2 === 0 ? 'url(#ribA)' : 'url(#ribB)',
-    highlight: 0.04 + (i / 15) * 0.06,
-  };
 });
 
 const INSIGHTS = [
@@ -151,7 +143,7 @@ const RESOURCES = [
       'Three operators on what changed between their angel cheques and the term sheet that actually closed.',
     meta: '28 min read',
     date: 'Oct 2026',
-    href: '#resources',
+    href: '/insights/r1',
     // Lagos Island skyline — urban, serious, “deal city”
     cover: 'https://images.unsplash.com/photo-1719314073622-9399d167725b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D', 
     featured: true,
@@ -163,7 +155,7 @@ const RESOURCES = [
     excerpt: 'A partner at a Dakar-based fund on pace, conviction, and saying no early.',
     meta: 'Ep. 42 · 34 min',
     date: 'Oct 2026',
-    href: '#resources',
+    href: '/insights/r2',
     // Close mic / studio — reads as audio without looking random
     cover:
       'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=900&q=80',
@@ -176,7 +168,7 @@ const RESOURCES = [
     excerpt: 'Cheque sizes, sectors, and where capital is actually landing this half.',
     meta: '48 pages',
     date: 'Sep 2026',
-    href: '#resources',
+    href: '/insights/r3',
     // Desk + data — research / memo energy
     cover:
       'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80',
@@ -189,7 +181,7 @@ const RESOURCES = [
     excerpt: 'Founders and investors, one room, no pitch theatre.',
     meta: 'Nov 14 · Nairobi',
     date: 'Upcoming',
-    href: '#resources',
+    href: '/insights/r4',
     // Room full of people — mixer / night energy
     cover:
       'https://images.unsplash.com/photo-1511578314322-379afb476865?w=900&q=80',
@@ -202,7 +194,7 @@ const RESOURCES = [
     excerpt: 'What breaks first when the second office opens — and what to protect.',
     meta: '12 min read',
     date: 'Sep 2026',
-    href: '#resources',
+    href: '/insights/r5',
     // Operators at laptops — team / hiring
     cover:
       'https://images.unsplash.com/photo-1739298061709-cfc57e6b620e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
@@ -215,7 +207,7 @@ const RESOURCES = [
     excerpt: 'Coverage of the directory launch and the operators behind it.',
     meta: 'TechCabal',
     date: 'Aug 2026',
-    href: '#resources',
+    href: '/insights/r6',
     // Lekki–Ikoyi Link Bridge, Lagos — landmark, press-ready
     cover:
       'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=900&q=80',
@@ -608,10 +600,10 @@ export default function Home() {
 
         <div className="hero-inner">
           <motion.div className="hero-label" {...rise(0)}>
-            Pan-African tech platform
+          Pan-African tech platform
           </motion.div>
           <motion.h1 {...rise(1)}>
-            <span className="line">Discover, fund and join</span>
+            <span className="line line-lead">Discover, fund and join</span>
             <em className="line">Africa’s next wave</em>
           </motion.h1>
           <motion.p className="hero-desc" {...rise(2)}>
@@ -629,6 +621,13 @@ export default function Home() {
               List your startup
             </Link>
           </motion.div>
+          <motion.p className="hero-proof" {...rise(4)}>
+            <strong>12</strong> markets
+            <span className="hero-proof-sep" aria-hidden="true" />
+            <strong>400+</strong> companies
+            <span className="hero-proof-sep" aria-hidden="true" />
+            Live directory
+          </motion.p>
         </div>
 
         <FeaturedStrip />
@@ -656,7 +655,7 @@ export default function Home() {
   {(() => {
     const lead = FEATURED[0];
     return (
-      <a href={lead.href} className="spot-lead card">
+      <Link href={lead.kind === 'Startup' ? `/startups/${lead.id}` : lead.kind === 'Founder' ? `/founders/${lead.id}` : `/investors/${lead.id}`} className="spot-lead card">
         <div className="spot-lead-copy">
           <div className="spot-lead-tags">
             <span className="badge-kind">{lead.kind}</span>
@@ -691,14 +690,14 @@ export default function Home() {
             <span className="spot-float-value">{lead.metricAValue}</span>
           </div>
         </div>
-      </a>
+      </Link>
     );
   })()}
 
   {/* Pair row */}
   <div className="spot-pair">
     {FEATURED.slice(1, 3).map((s) => (
-      <a key={s.id} href={s.href} className="spot-split card">
+      <Link key={s.id} href={s.kind === 'Startup' ? `/startups/${s.id}` : s.kind === 'Founder' ? `/founders/${s.id}` : `/investors/${s.id}`} className="spot-split card">
         <div className="spot-split-copy">
           <div className="spot-lead-tags">
             <span className="badge-kind">{s.kind}</span>
@@ -715,14 +714,14 @@ export default function Home() {
         <div className="spot-split-media">
           <img src={s.cover} alt="" />
         </div>
-      </a>
+      </Link>
     ))}
   </div>
 
   {/* Compact row */}
   <div className="spot-row">
     {FEATURED.slice(3, 6).map((s) => (
-      <a key={s.id} href={s.href} className="spot-tile card">
+      <Link key={s.id} href={s.kind === 'Startup' ? `/startups/${s.id}` : s.kind === 'Founder' ? `/founders/${s.id}` : `/investors/${s.id}`} className="spot-tile card">
         <div className="spot-tile-media">
           <img src={s.cover} alt="" />
           <span className="badge-kind spot-tile-kind">{s.kind}</span>
@@ -731,7 +730,7 @@ export default function Home() {
           <h3 className="spot-tile-name">{s.name}</h3>
           <p className="spot-tile-meta">{s.footLine}</p>
         </div>
-      </a>
+      </Link>
     ))}
   </div>
 </section>
@@ -892,48 +891,8 @@ export default function Home() {
 </section>
 
             <section className="section section-close" id="join">
-<div className="close-panel">
-  <div className="close-motif" aria-hidden="true">
-  <svg
-    className="close-ribbons"
-    viewBox="0 0 800 420"
-    preserveAspectRatio="xMidYMid slice"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <defs>
-      <linearGradient id="closeRibA" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#1a1f26" />
-        <stop offset="1" stopColor="#0e1218" />
-      </linearGradient>
-      <linearGradient id="closeRibB" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#222830" />
-        <stop offset="1" stopColor="#12161c" />
-      </linearGradient>
-      <linearGradient id="closeHl" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
-        <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.08" />
-        <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
-      </linearGradient>
-    </defs>
-    {[
-      'M-80 80 C 120 20, 280 160, 480 90 S 720 40, 880 100 L 880 420 L -80 420 Z',
-      'M-80 140 C 140 70, 300 210, 500 140 S 740 90, 880 150 L 880 420 L -80 420 Z',
-      'M-80 200 C 160 130, 320 260, 520 190 S 760 140, 880 210 L 880 420 L -80 420 Z',
-      'M-80 260 C 180 190, 340 310, 540 240 S 780 190, 880 270 L 880 420 L -80 420 Z',
-      'M-80 320 C 200 250, 360 360, 560 290 S 800 240, 880 330 L 880 420 L -80 420 Z',
-    ].map((d, i) => (
-      <g key={i}>
-        <path
-          d={d}
-          fill={i % 2 === 0 ? 'url(#closeRibA)' : 'url(#closeRibB)'}
-          opacity={0.45 + i * 0.06}
-        />
-        <path d={d} stroke="url(#closeHl)" strokeWidth="1.2" fill="none" />
-      </g>
-    ))}
-  </svg>
-</div>
+            <div className="close-panel">
+              <NewsletterMotif className="close-motif" />
 
   <div className="close-grid">
     <div className="close-copy">

@@ -57,7 +57,7 @@ interface Founder {
   href: string;
 }
 
-const FOUNDERS: Founder[] = [
+export const FOUNDERS: Founder[] = [
   {
     id: 'amara-okello',
     name: 'Amara Okello',
@@ -633,9 +633,9 @@ export default function FoundersPage() {
           </div>
         ) : (
           filtered.map((f, i) => (
-            <a
+            <Link
               key={f.id}
-              href={f.href}
+              href={`/founders/${f.id}`}
               className="fd-card"
               style={{ animationDelay: reduce ? '0ms' : `${i * 35}ms` }}
             >
@@ -669,7 +669,7 @@ export default function FoundersPage() {
               </div>
 
               <span className="fd-glow" aria-hidden="true" />
-            </a>
+            </Link>
           ))
         )}
       </div>

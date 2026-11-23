@@ -188,16 +188,15 @@ function ProfileField({ density = 1 }: { density?: number }) {
       const my = mouse.current.y;
       const live = mouse.current.active && !reduce;
 
-      // soft field wash under cursor
+      // Faint rings keep the cursor activity visible without a soft wash.
       if (live) {
-        const g = ctx.createRadialGradient(mx, my, 0, mx, my, 140);
-        g.addColorStop(0, 'rgba(14, 186, 88, 0.1)');
-        g.addColorStop(0.5, 'rgba(14, 186, 88, 0.03)');
-        g.addColorStop(1, 'rgba(14, 186, 88, 0)');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(mx, my, 140, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.lineWidth = 1;
+        for (const [radius, opacity] of [[48, 0.1], [92, 0.065], [140, 0.035]] as const) {
+          ctx.strokeStyle = `rgba(14, 186, 88, ${opacity})`;
+          ctx.beginPath();
+          ctx.arc(mx, my, radius, 0, Math.PI * 2);
+          ctx.stroke();
+        }
       }
 
       // links

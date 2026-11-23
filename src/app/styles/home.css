@@ -409,9 +409,12 @@ img {
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: calc(var(--nav-h) + 32px) var(--gutter) 160px;
+  flex-direction: column;
+  justify-content: center;
+  padding:
+    calc(var(--nav-h) + 32px)
+    var(--gutter)
+    160px;
   background: #050608;
 }
 
@@ -422,17 +425,18 @@ img {
   }
 }
 
+/* Motif — right-weighted; left field stays for type */
 .hero-motif {
   position: absolute;
-  top: 62%;
-  left: 72%;
+  top: 48%;
+  left: 82%;
   transform: translate(-50%, -50%);
-  width: min(110%, 1200px);
-  height: min(110%, 900px);
+  width: min(112vw, 1080px);
+  height: min(112vw, 820px);
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  opacity: 1;
+  opacity: 0.92;
 }
 
 .hero-motif .living-motif {
@@ -444,19 +448,32 @@ img {
   pointer-events: none;
 }
 
+/*
+  Harder left veil — type column owns contrast.
+  Map only reads clearly past ~50%.
+*/
 .hero-shade {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgba(5, 6, 8, 0.98) 0%,
-    rgba(5, 6, 8, 0.9) 30%,
-    rgba(5, 6, 8, 0.55) 52%,
-    rgba(5, 6, 8, 0.12) 78%,
-    rgba(5, 6, 8, 0.04) 100%
-  );
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 6, 8, 0.98) 0%,
+      rgba(5, 6, 8, 0.94) 22%,
+      rgba(5, 6, 8, 0.78) 38%,
+      rgba(5, 6, 8, 0.42) 52%,
+      rgba(5, 6, 8, 0.12) 68%,
+      rgba(5, 6, 8, 0.02) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 6, 8, 0.4) 0%,
+      transparent 16%,
+      transparent 72%,
+      rgba(5, 6, 8, 0.62) 100%
+    );
 }
 
 .hero-inner,
@@ -465,87 +482,128 @@ img {
   z-index: 2;
 }
 
+/* Copy column — intentional rhythm, not even gaps */
 .hero-inner {
   text-align: left;
-  max-width: 720px;
+  max-width: 620px;
+  width: 100%;
   font-family: var(--font-display), var(--font-roboto), "Segoe UI", sans-serif;
 }
 
 .hero-label {
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-secondary);
-  margin: 0 0 var(--s-5);
+  color: var(--green);
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 5.2vw, 4.2rem);
-  font-weight: 350;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0 0 var(--s-5);
+  margin: 0 0 16px;
+  font-size: clamp(2.15rem, 5.2vw, 4.45rem);
+  font-weight: 480;
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .hero h1 .line {
   display: block;
 }
 
+.hero h1 .line-lead {
+  white-space: nowrap;
+}
+
+/* Punch line — pure white, slightly tighter */
 .hero h1 em {
   font-style: normal;
-  font-weight: inherit;
+  font-weight: 500;
+  letter-spacing: -0.045em;
   color: #fff;
 }
 
 .hero-desc {
-  font-size: 16px;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.7);
-  max-width: 48ch;
-  margin: 0 0 var(--s-6);
+  margin: 0 0 32px;
+  max-width: 40ch;
+  font-size: 15.5px;
+  line-height: 1.58;
+  letter-spacing: -0.014em;
+  color: rgba(255, 255, 255, 0.58);
 }
 
 @media (min-width: 768px) {
   .hero-desc {
-    font-size: 18.5px;
+    font-size: 17px;
+    max-width: 42ch;
   }
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-2);
-  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
 }
 
-/* Featured strip */
+/* Quiet proof under CTAs — credibility without clutter */
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 22px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.hero-proof-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.hero-proof strong {
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 550;
+}
+
+/* Featured strip — same left edge as copy, deliberate bottom beat */
 .hero-strip {
   position: absolute;
   z-index: 2;
-  bottom: 36px;
   left: var(--gutter);
-  right: var(--gutter);
-  max-width: 540px;
-  margin-left: auto;
+  right: auto;
+  bottom: 36px;
+  width: min(100% - (var(--gutter) * 2), 480px);
+  max-width: 480px;
+  margin-left: 0;
   font-family: var(--font-display), var(--font-roboto), "Segoe UI", sans-serif;
 }
 
 .strip-track {
   height: 1px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.1);
   overflow: hidden;
   border-radius: 1px;
 }
 
 .strip-bar {
   height: 100%;
+  width: 100%;
   background: var(--green);
   transform-origin: left center;
   transform: scaleX(0);
-  animation: stripFill 5s linear forwards;
+  animation: stripFill 5.5s linear forwards;
 }
 
 .hero-strip.is-paused .strip-bar {
@@ -560,19 +618,19 @@ img {
 .strip-row {
   display: flex;
   align-items: center;
-  gap: var(--s-2);
-  margin-top: 14px;
+  gap: 10px;
+  margin-top: 11px;
 }
 
 .strip-chip {
   flex-shrink: 0;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  color: rgba(255, 255, 255, 0.88);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: var(--radius-full);
 }
 
@@ -586,9 +644,9 @@ img {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 13.5px;
-  letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  letter-spacing: -0.012em;
+  color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
   transition: color var(--duration) var(--ease);
 }
@@ -609,7 +667,7 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.55);
   background: transparent;
   border: none;
   border-radius: var(--radius-full);
@@ -621,7 +679,7 @@ img {
 
 .strip-btn:hover {
   color: #fff;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .hero a:focus-visible,
@@ -630,10 +688,79 @@ img {
   outline-offset: 3px;
 }
 
+/* Mobile / tablet hero */
 @media (max-width: 899px) {
+  .hero {
+    padding-bottom: 148px;
+  }
+
+  .hero-motif {
+    left: 62%;
+    top: 46%;
+    width: 135vw;
+    height: 135vw;
+    opacity: 0.48;
+  }
+
+  .hero-shade {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(5, 6, 8, 0.55) 0%,
+        rgba(5, 6, 8, 0.42) 36%,
+        rgba(5, 6, 8, 0.82) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(5, 6, 8, 0.96) 0%,
+        rgba(5, 6, 8, 0.82) 40%,
+        rgba(5, 6, 8, 0.4) 100%
+      );
+  }
+
+  .hero-inner {
+    max-width: 100%;
+  }
+
   .hero-strip {
+    width: calc(100% - (var(--gutter) * 2));
     max-width: none;
     margin-left: 0;
+    bottom: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-top: calc(var(--nav-h) + 20px);
+    padding-bottom: 128px;
+  }
+
+  .hero-inner {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.85rem, 9.5vw, 2.6rem);
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .strip-chip {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero h1 .line-lead {
+    white-space: normal;
   }
 }
 
