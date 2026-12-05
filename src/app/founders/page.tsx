@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Inter_Tight } from 'next/font/google';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import './founders.css';
@@ -387,13 +386,6 @@ export default function FoundersPage() {
   const [city, setCity] = useState<string | 'All'>('All');
   const [raisingOnly, setRaisingOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -431,36 +423,10 @@ export default function FoundersPage() {
     <div className={`fd ${display.variable}`}>
       <div className="fd-ambient" aria-hidden="true" />
 
-      {/* Nav */}
-      <nav className={`fd-nav ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="fd-nav-inner">
-          <Link href="/" className="fd-back">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M19 12H5m7 7-7-7 7-7" />
-            </svg>
-            BB Africa
-          </Link>
-
-          <Link href="/" className="fd-logo" aria-label="Home">
-            <Image
-              src="https://bbafrica.sbs/wp-content/uploads/2026/04/BBA-Logo-White.svg"
-              alt="BB Africa"
-              width={32}
-              height={32}
-              priority
-            />
-          </Link>
-
-          <Link href="/liststartup" className="fd-cta">
-            List startup
-          </Link>
-        </div>
-      </nav>
-
       {/* Header */}
       <header className="fd-header">
         <div className="fd-header-top">
-          <p className="fd-eyebrow">Directory</p>
+          <p className="fd-eyebrow">People behind the companies</p>
           <h1 className="fd-title">Founders</h1>
         </div>
         <p className="fd-lede">

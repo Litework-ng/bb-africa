@@ -6,7 +6,7 @@
  * Identity panel + company intelligence + interactive field motif.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Inter_Tight } from 'next/font/google';
@@ -306,35 +306,11 @@ function ProfileField({ density = 1 }: { density?: number }) {
 
 export default function StartupProfilePage() {
   const p = DEMO;
-  const [scrolled, setScrolled] = useState(false);
   const website = p.website?.startsWith('http') ? p.website : p.website ? `https://${p.website}` : null;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   return (
     <main className={`${display.variable} sp`}>
       <div className="sp-ambient" aria-hidden="true" />
-
-      <header className={`sp-nav ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="sp-nav-inner">
-          <Link href="/" className="sp-brand" aria-label="Home">
-            <Image src={LOGO_URL} alt="BB Africa" width={34} height={34} priority unoptimized />
-          </Link>
-          <div className="sp-nav-right">
-            <Link href="/startups" className="sp-back">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M19 12H5M12 19l-7-7 7-7" />
-              </svg>
-              Directory
-            </Link>
-            <span className="sp-nav-chip">Startup profile</span>
-          </div>
-        </div>
-      </header>
 
       <div className="sp-shell">
         <div className="sp-crumb">

@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Inter_Tight } from 'next/font/google';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import './startups.css';
@@ -388,13 +387,6 @@ export default function StartupsPage() {
   const [city, setCity] = useState<string | 'All'>('All');
   const [raisingOnly, setRaisingOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -428,36 +420,10 @@ export default function StartupsPage() {
       {/* Soft ambient glow */}
       <div className="sd-ambient" aria-hidden="true" />
 
-      {/* Nav */}
-      <nav className={`sd-nav ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="sd-nav-inner">
-          <Link href="/" className="sd-back">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M19 12H5m7 7-7-7 7-7" />
-            </svg>
-            BB Africa
-          </Link>
-
-          <Link href="/" className="sd-logo" aria-label="Home">
-            <Image
-              src="https://bbafrica.sbs/wp-content/uploads/2026/04/BBA-Logo-White.svg"
-              alt="BB Africa"
-              width={32}
-              height={32}
-              priority
-            />
-          </Link>
-
-          <Link href="/liststartup" className="sd-cta">
-            List startup
-          </Link>
-        </div>
-      </nav>
-
       {/* Header */}
       <header className="sd-header">
         <div className="sd-header-top">
-          <p className="sd-eyebrow">Directory</p>
+          <p className="sd-eyebrow">Company signals</p>
           <h1 className="sd-title">Startups</h1>
         </div>
         <p className="sd-lede">Explore African startups by stage, sector and city.</p>

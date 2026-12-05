@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Inter_Tight } from 'next/font/google';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import './insights.css';
@@ -227,13 +226,6 @@ export default function InsightsPage() {
   const reduce = useReducedMotion();
   const [search, setSearch] = useState('');
   const [type, setType] = useState<ResourceType | 'All'>('All');
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -271,32 +263,6 @@ export default function InsightsPage() {
   return (
     <div className={`in ${display.variable}`}>
       <div className="in-ambient" aria-hidden="true" />
-
-      {/* Nav */}
-      <nav className={`in-nav ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="in-nav-inner">
-          <Link href="/" className="in-back">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M19 12H5m7 7-7-7 7-7" />
-            </svg>
-            BB Africa
-          </Link>
-
-          <Link href="/" className="in-logo" aria-label="Home">
-            <Image
-              src="https://bbafrica.sbs/wp-content/uploads/2026/04/BBA-Logo-White.svg"
-              alt="BB Africa"
-              width={32}
-              height={32}
-              priority
-            />
-          </Link>
-
-          <Link href="/liststartup" className="in-cta">
-            List startup
-          </Link>
-        </div>
-      </nav>
 
       {/* Header */}
       <header className="in-header">

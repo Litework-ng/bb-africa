@@ -29,6 +29,8 @@
 }
 
 .sd {
+  --directory-accent: var(--green);
+
   min-height: 100vh;
   min-height: 100svh;
   background: var(--bg);
@@ -137,6 +139,15 @@
   padding: 48px var(--gutter) 0;
 }
 
+.sd-header::after {
+  display: block;
+  width: 52px;
+  height: 2px;
+  margin-top: 22px;
+  background: var(--directory-accent);
+  content: '';
+}
+
 .sd-header-top {
   margin-bottom: 10px;
 }
@@ -147,7 +158,7 @@
   font-weight: 550;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-3);
+  color: var(--directory-accent);
 }
 
 .sd-title {

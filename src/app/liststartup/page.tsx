@@ -1,39 +1,11 @@
 'use client';
 
-import Image from 'next/image';
-import Link from 'next/link';
 import './list.css';
 
 export default function ListStartupPage() {
   return (
     <div className="list-page">
   <div className="list-inner">
-        <nav className="list-nav" aria-label="Page navigation">
-          <Link href="/" className="list-back">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <path d="M19 12H5m7 7-7-7 7-7" />
-            </svg>
-            <span>Back to BB Africa</span>
-          </Link>
-          <Link href="/" className="list-brand" aria-label="BB Africa home">
-            <Image
-              src="https://bbafrica.sbs/wp-content/uploads/2026/04/BBA-Logo-White.svg"
-              alt="BB Africa"
-              width={40}
-              height={40}
-              priority
-            />
-          </Link>
-        </nav>
-
     {/* Header */}
     <header className="list-header">
       <p className="list-eyebrow">Directory</p>

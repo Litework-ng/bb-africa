@@ -1,6 +1,6 @@
 'use client';
 
-import { use, useEffect, useState, useMemo, useCallback } from 'react';
+import { use, useState, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -349,13 +349,6 @@ function InvestorsDirectoryPage() {
   const [city, setCity] = useState<string | 'All'>('All');
   const [activeOnly, setActiveOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -392,32 +385,6 @@ function InvestorsDirectoryPage() {
   return (
     <div className={`iv ${display.variable}`}>
       <div className="iv-ambient" aria-hidden="true" />
-
-      {/* Nav */}
-      <nav className={`iv-nav ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="iv-nav-inner">
-          <Link href="/" className="iv-back">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M19 12H5m7 7-7-7 7-7" />
-            </svg>
-            BB Africa
-          </Link>
-
-          <Link href="/" className="iv-logo" aria-label="Home">
-            <Image
-              src="https://bbafrica.sbs/wp-content/uploads/2026/04/BBA-Logo-White.svg"
-              alt="BB Africa"
-              width={32}
-              height={32}
-              priority
-            />
-          </Link>
-
-          <Link href="/liststartup" className="iv-cta">
-            List startup
-          </Link>
-        </div>
-      </nav>
 
       {/* Header */}
       <header className="iv-header">

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef, useCallback } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Inter_Tight } from 'next/font/google';
@@ -290,54 +290,8 @@ function FeaturedStrip() {
 
 export default function Home() {
   const reduce = useReducedMotion();
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const searchBtnRef = useRef<HTMLButtonElement>(null);
-  const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const isDesktop = useRef(false);
-
-  const closeAll = useCallback(() => {
-    setSearchOpen(false);
-    setMenuOpen(false);
-  }, []);
 
   useEffect(() => {
-    const check = () => {
-      isDesktop.current = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    };
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeAll();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [closeAll]);
-
-  useEffect(() => {
-    if (searchOpen) {
-      const t = setTimeout(() => searchInputRef.current?.focus(), 80);
-      return () => clearTimeout(t);
-    }
-  }, [searchOpen]);
-
-  useEffect(() => {
-    document.body.style.overflow = searchOpen || menuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [searchOpen, menuOpen]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', onScroll, { passive: true });
-
     const motif = document.getElementById('motif');
     const onParallax = () => {
       const y = window.scrollY;
@@ -368,41 +322,10 @@ export default function Home() {
     });
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('scroll', onParallax);
       io.disconnect();
-      if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current);
     };
   }, []);
-
-  const openSearch = () => {
-    if (hoverCloseTimer.current) {
-      clearTimeout(hoverCloseTimer.current);
-      hoverCloseTimer.current = null;
-    }
-    setMenuOpen(false);
-    setSearchOpen(true);
-  };
-
-  const scheduleCloseSearch = () => {
-    if (!isDesktop.current) return;
-    if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current);
-    hoverCloseTimer.current = setTimeout(() => setSearchOpen(false), 280);
-  };
-
-  const cancelCloseSearch = () => {
-    if (hoverCloseTimer.current) {
-      clearTimeout(hoverCloseTimer.current);
-      hoverCloseTimer.current = null;
-    }
-  };
-
-  const menuLinks = [
-    { href: '/startups', label: 'Startups' },
-    { href: '/founders', label: 'Founders' },
-    { href: '/investors', label: 'Investors' },
-    { href: '/insights', label: 'Insights' },
-  ];
 
   const lead = FEATURED[0];
   const rest = FEATURED.slice(1, 5);
@@ -422,176 +345,6 @@ export default function Home() {
 
   return (
     <div className={display.variable}>
-      <nav className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="nav-inner">
-          <Link href="/" className="nav-logo" onClick={closeAll}>
-            <Image
-              src="https://bbafrica.sbs/wp-content/uploads/2026/04/BBA-Logo-White.svg"
-              alt="BB Africa"
-              width={42}
-              height={42}
-              priority
-            />
-          </Link>
-
-          <div className="nav-actions">
-            <div className="nav-pill">
-              <button
-                ref={searchBtnRef}
-                type="button"
-                className="nav-icon-btn"
-                onClick={openSearch}
-                onMouseEnter={() => {
-                  if (isDesktop.current) openSearch();
-                }}
-                onMouseLeave={scheduleCloseSearch}
-                aria-label="Search"
-              >
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.3-4.3" />
-                </svg>
-              </button>
-
-              <div className="pill-links">
-                {menuLinks.map((link) => (
-                  <Link key={link.label} href={link.href} onClick={closeAll}>
-                    {link.label}
-                  </Link>
-                ))}
-              </div>
-
-              <Link href="/liststartup" className="pill-cta" onClick={closeAll}>
-                List your startup
-              </Link>
-
-              <button
-                type="button"
-                className="nav-icon-btn nav-menu-btn"
-                onClick={() => {
-                  setSearchOpen(false);
-                  setMenuOpen((v) => !v);
-                }}
-                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-                aria-expanded={menuOpen}
-              >
-                <span className="hamburger">
-                  <motion.span
-                    animate={menuOpen ? { y: 6.6, rotate: 45 } : { y: 0, rotate: 0 }}
-                    transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-                  />
-                  <motion.span
-                    animate={menuOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
-                    transition={{ duration: 0.18 }}
-                  />
-                  <motion.span
-                    animate={menuOpen ? { y: -6.6, rotate: -45 } : { y: 0, rotate: 0 }}
-                    transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-                  />
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <AnimatePresence>
-          {searchOpen && (
-            <motion.div
-              className="search-overlay"
-              role="dialog"
-              aria-modal="true"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
-              onMouseEnter={cancelCloseSearch}
-              onMouseLeave={scheduleCloseSearch}
-              onClick={(e) => {
-                if (e.target === e.currentTarget) setSearchOpen(false);
-              }}
-            >
-              <motion.div
-                className="search-bar"
-                initial={{ opacity: 0, scale: 0.55, x: 48, y: -4 }}
-                animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
-                exit={{ opacity: 0, scale: 0.6, x: 36, y: -2 }}
-                transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.7 }}
-                style={{ originX: 1, originY: 0.5 }}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="search-icon">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M21 21l-4.3-4.3" />
-                </svg>
-                <input
-                  ref={searchInputRef}
-                  type="text"
-                  placeholder="Search startups, founders, investors…"
-                  className="search-input"
-                />
-                <button
-                  type="button"
-                  className="nav-icon-btn search-close"
-                  onClick={() => setSearchOpen(false)}
-                  aria-label="Close search"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M18 6L6 18M6 6l12 12" />
-                  </svg>
-                </button>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <div className="mobile-menu is-open" aria-hidden={false}>
-            <motion.div
-              className="mobile-menu-backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-              onClick={() => setMenuOpen(false)}
-            />
-            <motion.div
-              className="mobile-menu-panel"
-              initial={{ opacity: 0, y: -16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}
-            >
-              <nav className="mobile-menu-links">
-                {menuLinks.map((link, i) => (
-                  <motion.div
-                    key={link.label}
-                    initial={{ opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -10 }}
-                    transition={{ duration: 0.3, delay: 0.05 + i * 0.05, ease: [0.32, 0.72, 0, 1] }}
-                  >
-                    <Link href={link.href} onClick={closeAll}>
-                      {link.label}
-                    </Link>
-                  </motion.div>
-                ))}
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 6 }}
-                  transition={{ duration: 0.32, delay: 0.26, ease: [0.32, 0.72, 0, 1] }}
-                >
-                  <Link href="/liststartup" onClick={closeAll} className="mobile-cta">
-                    List your startup
-                  </Link>
-                </motion.div>
-              </nav>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
       <section className="hero">
         <div className="hero-shade" aria-hidden="true" />
        <div className="hero-motif" id="motif" aria-hidden="true">

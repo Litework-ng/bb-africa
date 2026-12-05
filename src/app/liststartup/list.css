@@ -5,13 +5,13 @@
 
 .list-page {
   min-height: 100vh;
-  padding: calc(var(--nav-h) + 48px) var(--gutter) 80px;
+  padding: 48px var(--gutter) 80px;
   background: var(--bg);
 }
 
 @media (min-width: 768px) {
   .list-page {
-    padding-top: calc(var(--nav-h-md) + 56px);
+    padding-top: 56px;
   }
 }
 

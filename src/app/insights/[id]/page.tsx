@@ -6,7 +6,7 @@
  * Route: /insights/[id]  →  useParams().id
  */
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -500,14 +500,6 @@ export default function InsightDetailPage() {
   const p = useMemo(() => (id ? buildDetail(id) : null), [id]);
   const related = useMemo(() => (p ? relatedFor(p) : []), [p]);
 
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   if (!p) {
     return (
       <main className={`${display.variable} ir`}>
@@ -533,23 +525,6 @@ export default function InsightDetailPage() {
   return (
     <main className={`${display.variable} ir`}>
       <div className="ir-ambient" aria-hidden="true" />
-
-      <header className={`ir-nav ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="ir-nav-inner">
-          <Link href="/" className="ir-brand" aria-label="Home">
-            <Image src={LOGO_URL} alt="BB Africa" width={34} height={34} priority unoptimized />
-          </Link>
-          <div className="ir-nav-right">
-            <Link href="/insights" className="ir-back">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M19 12H5M12 19l-7-7 7-7" />
-              </svg>
-              Insights
-            </Link>
-            <span className="ir-nav-chip">{p.type}</span>
-          </div>
-        </div>
-      </header>
 
       <div className="ir-shell">
         <div className="ir-crumb">

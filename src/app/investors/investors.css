@@ -33,6 +33,8 @@
 }
 
 .iv {
+  --directory-accent: #ff5722;
+
   min-height: 100vh;
   min-height: 100svh;
   background: var(--bg);
@@ -49,7 +51,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background: rgba(14, 186, 88, 0.018);
+  background: rgba(255, 87, 34, 0.018);
 }
 
 /* ============================================================
@@ -142,6 +144,8 @@
 
 .iv-header-top {
   margin-bottom: 10px;
+  padding-left: 16px;
+  border-left: 2px solid var(--directory-accent);
 }
 
 .iv-eyebrow {
@@ -150,7 +154,7 @@
   font-weight: 550;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-3);
+  color: var(--directory-accent);
 }
 
 .iv-title {

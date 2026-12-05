@@ -28,6 +28,8 @@
 *::after { box-sizing: border-box; }
 
 .fd {
+  --directory-accent: var(--green);
+
   min-height: 100vh;
   min-height: 100svh;
   background: var(--bg);
@@ -115,7 +117,8 @@
   z-index: 1;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 48px var(--gutter) 0;
+  padding: 48px var(--gutter) 20px;
+  border-bottom: 1px solid rgba(14, 186, 88, 0.18);
 }
 
 .fd-header-top { margin-bottom: 10px; }
@@ -126,7 +129,7 @@
   font-weight: 550;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-3);
+  color: var(--directory-accent);
 }
 
 .fd-title {
