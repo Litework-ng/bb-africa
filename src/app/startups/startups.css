@@ -500,14 +500,20 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
-  text-decoration: none;
-  color: inherit;
   opacity: 0;
   animation: sdIn 0.5s var(--ease-out) forwards;
   transition:
     border-color 0.25s var(--ease),
     transform 0.25s var(--ease),
     box-shadow 0.25s var(--ease);
+}
+
+.sd-card-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
 }
 
 @keyframes sdIn {
@@ -536,9 +542,40 @@
     0 0 0 1px rgba(14, 186, 88, 0.08);
 }
 
-.sd-card:focus-visible {
+.sd-card-main:focus-visible {
   outline: 2px solid var(--green);
-  outline-offset: 3px;
+  outline-offset: -3px;
+}
+
+.sd-founder-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px 13px;
+  color: var(--text-2);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.sd-founder-link:hover,
+.sd-founder-link:focus-visible {
+  color: var(--green);
+  background: rgba(14, 186, 88, 0.04);
+  outline: none;
+}
+
+.sd-founder-label {
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sd-founder-name {
+  flex: 1;
 }
 
 /* Soft green edge glow on hover */

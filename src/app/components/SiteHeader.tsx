@@ -9,7 +9,6 @@ import styles from './SiteHeader.module.css';
 
 const MENU_LINKS = [
   { href: '/startups', label: 'Startups' },
-  { href: '/founders', label: 'Founders' },
   { href: '/investors', label: 'Investors' },
   { href: '/insights', label: 'Insights' },
 ];

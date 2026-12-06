@@ -4,7 +4,7 @@ import { use } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FOUNDERS } from '../page';
+import { FOUNDERS } from '../data';
 import './profile.css';
 
 export default function FounderProfilePage({
@@ -33,11 +33,11 @@ export default function FounderProfilePage({
 
       <div className="founder-profile-shell">
         <nav className="founder-profile-nav" aria-label="Profile navigation">
-          <Link href="/founders" className="founder-profile-back">
-            ← Back to founders
+          <Link href="/startups" className="founder-profile-back">
+            ← Back to startups
           </Link>
-          <Link href="/founders" className="founder-profile-directory">
-            Explore directory
+          <Link href="/startups" className="founder-profile-directory">
+            Browse startups
           </Link>
         </nav>
 

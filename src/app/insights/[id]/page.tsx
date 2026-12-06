@@ -800,9 +800,6 @@ export default function InsightDetailPage() {
             <Link href="/startups" className="ir-btn ir-btn-primary">
               Startups
             </Link>
-            <Link href="/founders" className="ir-btn ir-btn-ghost">
-              Founders
-            </Link>
             <Link href="/investors" className="ir-btn ir-btn-ghost">
               Investors
             </Link>

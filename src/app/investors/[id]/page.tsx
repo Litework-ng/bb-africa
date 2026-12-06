@@ -608,7 +608,6 @@ function InvestorsDirectoryPage() {
           <span className="iv-sep">·</span>
           <Link href="/startups">Startups</Link>
           <span className="iv-sep">·</span>
-          <Link href="/founders">Founders</Link>
           <span className="iv-sep">·</span>
           <Link href="/liststartup">List your startup</Link>
         </p>

@@ -55,7 +55,7 @@ const FEATURED = [
     metricBLabel: 'Stage',
     metricBValue: 'Series A',
     footLine: 'FieldGrid · Series A',
-    href: '/founders',
+    href: '/founders/amara-okello',
     initials: 'AO',
     cover: 'https://images.unsplash.com/photo-1573495783323-9e59a325d4b4?q=80&w=688&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     logo: null,
@@ -127,7 +127,7 @@ const FEATURED = [
     metricBLabel: 'Stage',
     metricBValue: 'Series A',
     footLine: 'Shoreline · Series A',
-    href: '/founders',
+    href: '/founders/thabo-dlamini',
     initials: 'TD',
     cover: 'https://images.unsplash.com/photo-1578758803946-2c4f6738df87?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
     logo: null,
@@ -601,7 +601,7 @@ export default function Home() {
 
     <ul className="purpose-paths">
       <li>
-        <Link href="/startups" className="purpose-path">
+        <Link href="/liststartup" className="purpose-path">
           <span className="purpose-path-label">Founders</span>
           <span className="purpose-path-desc">
             List your company and stay visible to capital and talent

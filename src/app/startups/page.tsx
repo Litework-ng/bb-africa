@@ -53,6 +53,8 @@ interface Startup {
   founded?: number;
   cover: string;
   initials: string;
+  founderId?: string;
+  founderName?: string;
   href: string;
 }
 
@@ -74,6 +76,8 @@ const STARTUPS: Startup[] = [
     cover:
       'https://d1jcea4y7xhp7l.cloudfront.net/wp-content/uploads/2026/01/Paystack-Acquires-Ladder-Microfinance-Bank-750x536-1.png',
     initials: 'PS',
+    founderId: 'shola-adebayo',
+    founderName: 'Shola Adebayo',
     href: '#',
   },
   {
@@ -92,6 +96,8 @@ const STARTUPS: Startup[] = [
     founded: 2016,
     cover: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80',
     initials: 'WA',
+    founderId: 'pierre-nduati',
+    founderName: 'Pierre Nduati',
     href: '#',
   },
   {
@@ -111,6 +117,8 @@ const STARTUPS: Startup[] = [
     cover:
       'https://images.unsplash.com/photo-1573495783323-9e59a325d4b4?q=80&w=688&auto=format&fit=crop',
     initials: 'FG',
+    founderId: 'amara-okello',
+    founderName: 'Amara Okello',
     href: '#',
   },
   {
@@ -130,6 +138,8 @@ const STARTUPS: Startup[] = [
     cover:
       'https://images.unsplash.com/photo-1578758803946-2c4f6738df87?q=80&w=1974&auto=format&fit=crop',
     initials: 'SL',
+    founderId: 'thabo-dlamini',
+    founderName: 'Thabo Dlamini',
     href: '#',
   },
   {
@@ -148,6 +158,8 @@ const STARTUPS: Startup[] = [
     founded: 2016,
     cover: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80',
     initials: 'FW',
+    founderId: 'aminata-traore',
+    founderName: 'Aminata Traoré',
     href: '#',
   },
   {
@@ -166,6 +178,8 @@ const STARTUPS: Startup[] = [
     founded: 2014,
     cover: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80',
     initials: 'AN',
+    founderId: 'sara-bellow',
+    founderName: 'Sara Bellow',
     href: '#',
   },
   {
@@ -184,6 +198,8 @@ const STARTUPS: Startup[] = [
     founded: 2018,
     cover: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80',
     initials: 'CC',
+    founderId: 'james-okoth',
+    founderName: 'James Okoth',
     href: '#',
   },
   {
@@ -202,6 +218,8 @@ const STARTUPS: Startup[] = [
     founded: 2015,
     cover: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?w=800&q=80',
     initials: 'YO',
+    founderId: 'lara-van-zyl',
+    founderName: 'Lara van Zyl',
     href: '#',
   },
   {
@@ -220,6 +238,8 @@ const STARTUPS: Startup[] = [
     founded: 2014,
     cover: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80',
     initials: 'TF',
+    founderId: 'aisha-mwangi',
+    founderName: 'Aisha Mwangi',
     href: '#',
   },
   {
@@ -238,6 +258,8 @@ const STARTUPS: Startup[] = [
     founded: 2011,
     cover: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80',
     initials: 'MK',
+    founderId: 'daniel-kimani',
+    founderName: 'Daniel Kimani',
     href: '#',
   },
   {
@@ -256,6 +278,8 @@ const STARTUPS: Startup[] = [
     founded: 2015,
     cover: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&q=80',
     initials: 'MX',
+    founderId: 'ibrahim-sow',
+    founderName: 'Ibrahim Sow',
     href: '#',
   },
   {
@@ -274,6 +298,8 @@ const STARTUPS: Startup[] = [
     founded: 2019,
     cover: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80',
     initials: 'TD',
+    founderId: 'fatou-diallo',
+    founderName: 'Fatou Diallo',
     href: '#',
   },
   {
@@ -292,6 +318,8 @@ const STARTUPS: Startup[] = [
     founded: 2016,
     cover: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80',
     initials: 'LB',
+    founderId: 'nneka-okeke',
+    founderName: 'Nneka Okeke',
     href: '#',
   },
   {
@@ -310,6 +338,8 @@ const STARTUPS: Startup[] = [
     founded: 2019,
     cover: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80',
     initials: 'UL',
+    founderId: 'zainab-hassan',
+    founderName: 'Zainab Hassan',
     href: '#',
   },
   {
@@ -328,6 +358,8 @@ const STARTUPS: Startup[] = [
     founded: 2016,
     cover: 'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80',
     initials: 'FC',
+    founderId: 'emmanuel-adebayo',
+    founderName: 'Emmanuel Adebayo',
     href: '#',
   },
   {
@@ -346,6 +378,8 @@ const STARTUPS: Startup[] = [
     founded: 2018,
     cover: 'https://images.unsplash.com/photo-1556742111-a301076d9d18?w=800&q=80',
     initials: 'WV',
+    founderId: 'kofi-mensah',
+    founderName: 'Kofi Mensah',
     href: '#',
   },
 ];
@@ -595,41 +629,55 @@ export default function StartupsPage() {
           </div>
         ) : (
           filtered.map((s, i) => (
-            <Link
+            <article
               key={s.id}
-              href={`/startups/${s.id}`}
               className="sd-card"
               style={{ animationDelay: reduce ? '0ms' : `${i * 35}ms` }}
             >
-              <div className="sd-card-media">
-                <img src={s.cover} alt="" loading="lazy" />
-                <div className="sd-card-veil" />
-                {s.status === 'Raising' && <span className="sd-raising">Raising</span>}
-              </div>
-
-              <div className="sd-card-body">
-                <div className="sd-card-row">
-                  <span className="sd-sector">{s.sector}</span>
-                  <span className="sd-stage">{s.stage}</span>
+              <Link href={`/startups/${s.id}`} className="sd-card-main">
+                <div className="sd-card-media">
+                  <img src={s.cover} alt="" loading="lazy" />
+                  <div className="sd-card-veil" />
+                  {s.status === 'Raising' && <span className="sd-raising">Raising</span>}
                 </div>
 
-                <h2 className="sd-name">{s.name}</h2>
-                <p className="sd-desc">{s.oneLiner}</p>
+                <div className="sd-card-body">
+                  <div className="sd-card-row">
+                    <span className="sd-sector">{s.sector}</span>
+                    <span className="sd-stage">{s.stage}</span>
+                  </div>
 
-                <div className="sd-card-foot">
-                  <span className="sd-loc">{s.location}</span>
-                  {s.raised && (
-                    <>
-                      <span className="sd-dot" />
-                      <span className="sd-raised">{s.raised}</span>
-                    </>
-                  )}
+                  <h2 className="sd-name">{s.name}</h2>
+                  <p className="sd-desc">{s.oneLiner}</p>
+
+                  <div className="sd-card-foot">
+                    <span className="sd-loc">{s.location}</span>
+                    {s.raised && (
+                      <>
+                        <span className="sd-dot" />
+                        <span className="sd-raised">{s.raised}</span>
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
+              </Link>
 
-              {/* Hover glow edge */}
+              {s.founderId && s.founderName && (
+                <Link
+                  href={`/founders/${s.founderId}`}
+                  className="sd-founder-link"
+                  aria-label={`View founder profile: ${s.founderName}`}
+                >
+                  <span className="sd-founder-label">Founder</span>
+                  <span className="sd-founder-name">{s.founderName}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </Link>
+              )}
+
               <span className="sd-glow" aria-hidden="true" />
-            </Link>
+            </article>
           ))
         )}
       </div>

@@ -416,7 +416,6 @@ export default function InsightsPage() {
           <span className="in-sep">·</span>
           <Link href="/startups">Startups</Link>
           <span className="in-sep">·</span>
-          <Link href="/founders">Founders</Link>
           <span className="in-sep">·</span>
           <Link href="/investors">Investors</Link>
         </p>
